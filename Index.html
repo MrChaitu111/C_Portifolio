@@ -1,0 +1,273 @@
+<!--
+Complete Portfolio Website - Single File (index.html)
+How to use:
+1. Open this file in the built-in editor or download and save as `index.html`.
+2. Replace placeholder text (YOUR_NAME, YOUR_ROLE, etc.) with your real details.
+3. Replace project cards and resume link (resume.pdf) with your files or links.
+4. To deploy: push to a GitHub repo and enable GitHub Pages (or drag this file to Netlify/Render static site).
+
+Sections included: Hero, About, Skills, Projects, Resume download, Contact form (mailto fallback), Footer.
+
+Note: Contact form uses `mailto:` fallback so it works without a backend. If you want a working form, I can add Netlify Forms or a small server endpoint next.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CHAITANYA — Portfolio</title>
+  <meta name="description" content="YOUR_NAME — YOUR_ROLE. Portfolio showcasing projects and skills." />
+  <link rel="icon" href="data:," />
+  <style>
+    /* Reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.5;color:#0f172a;background:linear-gradient(180deg,#f8fafc,#eef2ff);}
+    a{color:inherit;text-decoration:none}
+
+    /* Layout */
+    .container{max-width:1100px;margin:0 auto;padding:32px}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:10px;background:#0ea5e9;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+    nav a{margin-left:18px;font-weight:600;color:#0f172a;opacity:0.85}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;padding:28px;background:rgba(255,255,255,0.6);border-radius:12px;box-shadow:0 8px 30px rgba(2,6,23,0.06)}
+    .hero h1{font-size:36px;margin-bottom:8px}
+    .hero p.lead{color:#334155;margin-bottom:18px}
+    .cta{display:inline-block;padding:10px 16px;border-radius:8px;background:#0ea5e9;color:#fff;font-weight:700}
+
+    /* About & Skills */
+    .card{background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 20px rgba(2,6,23,0.04);}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
+    .skills{display:flex;flex-wrap:wrap;gap:10px}
+    .skill{padding:8px 10px;border-radius:8px;background:#eef2ff;font-weight:600}
+
+    /* Projects */
+    .projects{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+    .project{background:linear-gradient(180deg,#fff,#f8fafc);padding:14px;border-radius:10px;border:1px solid rgba(15,23,42,0.04)}
+    .project img{width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:10px}
+    .project h3{font-size:18px;margin-bottom:6px}
+    .badges{display:flex;gap:8px;flex-wrap:wrap}
+    .badge{font-size:12px;padding:6px 8px;border-radius:999px;background:#eef2ff}
+
+    /* Resume + Contact */
+    .side{display:flex;flex-direction:column;gap:12px}
+    .resume-btn{display:block;padding:10px;border-radius:8px;border:2px solid #0ea5e9;color:#0ea5e9;text-align:center;font-weight:700}
+    .contact-form label{display:block;font-weight:700;margin-top:10px}
+    .contact-form input,.contact-form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef8;margin-top:8px}
+    .submit{margin-top:10px;padding:10px;border-radius:8px;background:#0ea5e9;color:#fff;border:none;font-weight:700}
+
+    /* Footer */
+    footer{margin-top:26px;text-align:center;color:#475569;padding:20px}
+
+    /* Responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr}
+      .container{padding:18px}
+      header{flex-direction:column;align-items:flex-start;gap:12px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">CD</div>
+        <div>
+          <div style="font-weight:800">CHAITANYA DAVULURI</div>
+          <div style="font-size:12px;color:#475569">FULL STACK DEVELOPER</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero card" id="home">
+      <div>
+        <h1>Hi — I'm <span style="color:#0ea5e9;font-weight:800">CHAITANYA</span></h1>
+        <p class="lead">I build modern web applications, focusing on front-end interfaces and delightful user experiences. I love turning ideas into products.</p>
+        <p style="margin-bottom:14px">I'm currently available for freelance and full-time opportunities.</p>
+        <a class="cta" href="#contact">Let's talk</a>
+
+        <div style="margin-top:18px;color:#475569">
+          <strong>Location:</strong> NELLORE, ANDHRA PRADESH  <br> <strong>Email:</strong> <a href="mailto:dchaitanya373@gmail.com">dchaitanya373@gmail.com</a>
+        </div>
+
+        <div style="margin-top:14px;display:flex;gap:12px;align-items:center">
+          <a href="https://github.com/MrChaitu111" aria-label="Github">GitHub</a>
+          <a href="https://www.linkedin.com/in/chaitanya-davuluri/" aria-label="LinkedIn">LinkedIn</a>
+          <a href="#" aria-label="Resume">Resume</a>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="card" style="text-align:center">
+          <img src="./images/chaitu.jpg" alt="profile" style="width:100%;height:220px;object-fit:cover;border-radius:30px;margin-bottom:12px">
+          <div style="font-weight:800">CHAITANYA</div>
+          <div style="color:#475569">FULL STACK DEVELOPER</div>
+        </div>
+
+        <a class="resume-btn" href="resume.pdf" download>Download Resume (PDF)</a>
+
+        <div class="card">
+          <div style="font-weight:800;margin-bottom:8px">Contact Info</div>
+          <div style="font-size:14px;color:#475569">Email: <a href="mailto:dchaitanya373@gmail.com">dchaitanya373@gmail.com</a></div>
+          <div style="font-size:14px;color:#475569">Phone: +91 93463 81014</div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about" class="card" style="margin-top:18px">
+      <h2 style="margin-bottom:10px">About</h2>
+      <p style="color:#334155">A short paragraph about you. Replace this with two or three lines that summarize your background, what you build, and what kind of roles you're looking for. Example: I am a Full Stack developer with experience building React and Django applications. I enjoy clean UI and efficient backend services.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Skills</h3>
+          <div class="skills" style="margin-top:10px">
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">React</div>
+            <div class="skill">Python</div>
+            <div class="skill">Node.js</div>
+            <div class="skill">Django</div>
+            <div class="skill">Git</div>
+            <div class="skill">SQL / MongoDB</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Experience / Highlights</h3>
+          <ul style="margin-top:10px;color:#334155">
+            <li>Built and deployed 5+ web applications used by real users.</li>
+            <li>Improved performance and accessibility for client projects.</li>
+            <li>Worked with small teams and shipped product features end-to-end.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="card" style="margin-top:18px">
+      <h2 style="margin-bottom:12px">Projects</h2>
+      <div class="projects">
+
+        <article class="project">
+          <img src="./images/src.png" alt="project-1">
+          <h3>Student Application</h3>
+          <p style="color:#475569;font-size:14px">Short description of the project. Mention tech used and the impact.</p>
+          <div class="badges" style="margin-top:8px">
+            <span class="badge">React</span>
+            <span class="badge">Node</span>
+            <span class="badge">MongoDB</span>
+          </div>
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <a href="https://chaitanya511.pythonanywhere.com/" style="font-weight:700">View</a>
+            <a href="https://github.com/MrChaitu111/studentpro.git" style="font-weight:700">Code</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <img src="./images/p1.png" alt="project-2">
+          <h3>Chat Application</h3>
+          <p style="color:#475569;font-size:14px">Short description of the project. Mention tech used and the impact.</p>
+          <div class="badges" style="margin-top:8px">
+            <span class="badge">HTML</span>
+            <span class="badge">CSS</span>
+            <span class="badge">JS</span>
+          </div>
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <a href="https://fullstack-chat-app-1-v60x.onrender.com/login" style="font-weight:700">View</a>
+            <a href="https://github.com/MrChaitu111/FullStack-Chat-App.git" style="font-weight:700">Code</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <img src="./images/p2.png" alt="project-3">
+          <h3>Food Application</h3>
+          <p style="color:#475569;font-size:14px">Short description of the project. Mention tech used and the impact.</p>
+          <div class="badges" style="margin-top:8px">
+            <span class="badge">Django</span>
+            <span class="badge">Postgres</span>
+          </div>
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <a href="https://foodie-kichen.netlify.app/" style="font-weight:700">View</a>
+            <a href="https://github.com/MrChaitu111/Food-App.git" style="font-weight:700">Code</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="contact" class="card" style="margin-top:18px">
+      <h2>Contact</h2>
+      <p style="color:#334155">Want to work together or just say hi? Fill the form or email me directly.</p>
+
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:12px">
+        <form class="card contact-form" onsubmit="return sendMail(event)">
+          <label for="name">Name</label>
+          <input id="name" name="name" placeholder="Your name" required />
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required />
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Tell me about your project" required></textarea>
+
+          <button class="submit" type="submit">Send message</button>
+        </form>
+
+        <aside class="card">
+          <h3>Other ways to contact</h3>
+          <p style="margin-top:8px;color:#475569">Email: <a href="mailto:you@example.com">you@example.com</a></p>
+          <p style="margin-top:6px;color:#475569">LinkedIn: <a href="#">Your LinkedIn</a></p>
+          <p style="margin-top:6px;color:#475569">GitHub: <a href="#">Your GitHub</a></p>
+          <div style="margin-top:12px">
+            <strong>Availability:</strong>
+            <div style="margin-top:6px;color:#475569">Open to work • Freelance & full-time</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div>Made with ❤️ • CHAITANYA • © <span id="year"></span></div>
+    </footer>
+  </div>
+
+  <script>
+    // Basic JS: update year, basic mailto fallback for form
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function sendMail(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      // open default mail client as fallback (works without backend)
+      const subject = encodeURIComponent('Portfolio contact from ' + name);
+      const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
+      window.location.href = `mailto:you@example.com?subject=${subject}&body=${body}`;
+
+      // Optionally show a small snackbar
+      showToast('Opening your mail client...');
+      return false;
+    }
+
+    function showToast(msg){
+      const t = document.createElement('div');
+      t.textContent = msg;
+      Object.assign(t.style,{position:'fixed',right:'18px',bottom:'18px',background:'#0f172a',color:'#fff',padding:'10px 14px',borderRadius:'8px',boxShadow:'0 6px 18px rgba(2,6,23,0.2)'});
+      document.body.appendChild(t);
+      setTimeout(()=>t.remove(),2500);
+    }
+  </script>
+</body>
+</html>
